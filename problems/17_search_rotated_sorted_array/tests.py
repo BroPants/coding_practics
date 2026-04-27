@@ -1,0 +1,34 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from solution import search
+
+CASES = [
+    (([4,5,6,7,0,1,2], 0),  4),
+    (([4,5,6,7,0,1,2], 3),  -1),
+    (([1], 0),               -1),
+    (([1], 1),               0),
+    (([3,1], 1),             1),
+    (([5,1,3], 5),           0),
+    (([1,3,5], 3),           1),
+]
+
+
+def run_tests():
+    passed = 0
+    for i, (args, expected) in enumerate(CASES, 1):
+        result = None
+        try:
+            result = search(*args)
+            ok = result == expected
+        except Exception as e:
+            result, ok = f"ERROR: {e}", False
+        if ok:
+            passed += 1
+        else:
+            print(f"    [17] Case {i}: FAIL | input={args} | expected={expected} | got={result}")
+    return passed, len(CASES)
+
+
+if __name__ == "__main__":
+    p, t = run_tests()
+    print(f"Passed: {p}/{t}")
